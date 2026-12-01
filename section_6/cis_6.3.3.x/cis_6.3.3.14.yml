@@ -5,11 +5,11 @@
 command:
   auditd_shadow_cnf:
     title: 6.3.3.14 | Ensure events that modify /etc/shadow and /etc/gshadow are collected | conf check
-    exec: grep 'shadow' /etc/audit/rules.d/*.rules
+    exec: grep -h 'shadow' /etc/audit/rules.d/*.rules
     exit-status: 0
     stdout:
-    - '-a always,exit -F arch=b64 -S all -F path=/etc/shadow -F perm=wa -F key=identity'
-    - '-a always,exit -F arch=b64 -S all -F path=/etc/gshadow -F perm=wa -F key=identity'
+    - '/^\s*-a always,exit -F arch=b64 -S all -F path=/etc/shadow -F perm=wa -F key=identity/'
+    - '/^\s*-a always,exit -F arch=b64 -S all -F path=/etc/gshadow -F perm=wa -F key=identity/'
     meta:
       server: 2
       workstation: 2
