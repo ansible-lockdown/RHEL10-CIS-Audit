@@ -5,10 +5,10 @@
 command:
   auditd_nsswitch_cnf:
     title: 6.3.3.16 | Ensure events that modify /etc/nsswitch.conf file are collected | conf check
-    exec: grep nsswitch /etc/audit/rules.d/*.rules
+    exec: grep -h nsswitch /etc/audit/rules.d/*.rules
     exit-status: 0
     stdout:
-    - '-a always,exit -F arch=b64 -S all -F path=/etc/nsswitch.conf -F perm=wa -F key=identity'
+    - '/^\s*-a always,exit -F arch=b64 -S all -F path=/etc/nsswitch\.conf -F perm=wa -F key=identity/'
     meta:
       server: 2
       workstation: 2

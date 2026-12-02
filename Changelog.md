@@ -1,5 +1,33 @@
 # Changes to RHEL10-CIS-Audit
 
+## CIS Benchmark 1.0.1
+## December 2026 - QA fixes
+
+- 1.1.1.3: hfs blacklist checked with modprobe --showconfig
+- 1.1.1.6: overlay module name
+- 1.1.2.x: fstab option tests ignore commented lines
+- 1.5.7 - 1.5.10: sysctl and coredump patterns anchored
+- 1.6.2: SHA1 matched anywhere in hash and sign
+- 2.1.20: xorg-x11-server-Xwayland checked, skipped when desktop_required
+- 3.1.1: kernel method checked on every boot entry with grubby
+- 3.1.2: wireless driver modules checked
+- 5.1.7: ClientAliveInterval and ClientAliveCountMax greater than 0
+- 6.1.2: AIDE cron line regex, tests gated on cron or timer mode
+- 6.2.1.2: file modes compared as octal, REVIEW negative matches
+- 6.2.3.5: rsyslog patterns anchored
+- 6.3.1.3: audit_backlog_limit checked on every boot entry
+- 6.3.2.2 - 6.3.2.4: auditd.conf settings anchored
+- 6.3.3.x: rules file checks work with one or many rules files
+- 6.3.3.x: auid!= alternation fixed
+- 6.3.3.x: interactive UID read from min_int_uid
+- 6.3.3.20, 6.3.3.34: running rules accept auid!=unset
+- 6.3.3.35, 6.3.3.36: benchmark checks for -c and -e 2
+- 6.3.4.1 - 6.3.4.7: every audit log and config file checked
+- 6.3.4.4: log_group read from auditd.conf
+- 6.3.4.8 - 6.3.4.10: one file test per audit tool
+- 7.2.2: shadow checked with a file test
+- vars: sshd_allowusers empty, journald keepfree 500M and 50M
+
 ## November 2026 - QA fixes
 
 - run_audit.sh minimum syver 0.16.0
@@ -55,6 +83,8 @@
 - 7.1.13: unowned or modified SUID and SGID files reported
 - 1.1.2.1.2 - 1.1.2.1.4: options read from fstab or tmp.mount
 - 1.1.2.3.x - 1.1.2.7.x: mount option tests skipped when the partition is not separate
+- 5.1.4 - 5.1.22: sshd config file read from rhel10cis_sshd_config_file
+- vars: rhel10_cis_sshd_config_file renamed to rhel10cis_sshd_config_file
 
 ## October 2026 - QA fixes
 

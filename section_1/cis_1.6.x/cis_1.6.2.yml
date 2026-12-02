@@ -9,7 +9,7 @@ file:
     exists: true
     contents:
     - '/^sha1_in_certs\s*=\s*0/'
-    - '!/^(hash|sign)\s*=\s*SHA1/'
+    - '!/(?i)^\s*(hash|sign)\s*=.*\bSHA-?1\b/'
     meta:
       server: 1
       workstation: 1

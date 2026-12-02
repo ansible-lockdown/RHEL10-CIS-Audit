@@ -5,11 +5,11 @@
 command:
   auditd_hostname_cnf:
     title: 6.3.3.7 | Ensure events that modify /etc/hosts and /etc/hostname are collected | conf check
-    exec: grep host /etc/audit/rules.d/*.rules
+    exec: grep -h host /etc/audit/rules.d/*.rules
     exit-status: 0
     stdout:
-    - '-a always,exit -F arch=b64 -S all -F path=/etc/hosts -F perm=wa -F key=system-locale'
-    - '-a always,exit -F arch=b64 -S all -F path=/etc/hostname -F perm=wa -F key=system-locale'
+    - '/^\s*-a always,exit -F arch=b64 -S all -F path=/etc/hosts -F perm=wa -F key=system-locale/'
+    - '/^\s*-a always,exit -F arch=b64 -S all -F path=/etc/hostname -F perm=wa -F key=system-locale/'
     meta:
       server: 2
       workstation: 2
