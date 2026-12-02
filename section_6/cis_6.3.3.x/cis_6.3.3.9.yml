@@ -5,10 +5,10 @@
 command:
   auditd_networkmgr_cnf:
     title: 6.3.3.9 | Ensure events that modify /etc/NetworkManager directory are collected | conf check
-    exec: grep Network /etc/audit/rules.d/*.rules
+    exec: grep -h Network /etc/audit/rules.d/*.rules
     exit-status: 0
     stdout:
-    - '-a always,exit -F arch=b64 -S all -F dir=/etc/NetworkManager/ -F perm=wa -F key=system-locale'
+    - '/^\s*-a always,exit -F arch=b64 -S all -F dir=/etc/NetworkManager/ -F perm=wa -F key=system-locale/'
     meta:
       server: 2
       workstation: 2

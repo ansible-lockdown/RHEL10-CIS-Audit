@@ -11,8 +11,8 @@ command:
       - 0
       - 2
     stdout:
-    - '/^*.conf:ProcessSizeMax\s*=\s*0/'
-    - '!/^*.conf:ProcessSizeMax\s*=\s*[1-9].*/'
+    - '/^[^:]+\.conf:\s*ProcessSizeMax\s*=\s*0\s*$/'
+    - '!/^[^:]+\.conf:\s*ProcessSizeMax\s*=\s*[1-9]/'
     meta:
       server: 1
       workstation: 1

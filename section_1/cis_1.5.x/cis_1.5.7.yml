@@ -20,10 +20,13 @@ kernel-param:
 command:
   ptrace_restricted_2:
     title: 1.5.7 | Ensure kernel.yama.ptrace_scope is configured | conf
-    exec: grep "kernel\.yama\.ptrace_scope" /etc/sysctl.conf /etc/sysctl.d/*
-    exit-status: 0
+    exec: grep -s "kernel\.yama\.ptrace_scope" /etc/sysctl.conf /etc/sysctl.d/*
+    exit-status:
+      or:
+      - 0
+      - 2
     stdout:
-    - '/^*.conf:kernel.yama.ptrace_scope\s*=\s*(1|2|3)/'
+    - '/^[^:]+\.conf:\s*kernel\.yama\.ptrace_scope\s*=\s*[123]\s*$/'
     meta:
       server: 1
       workstation: 1

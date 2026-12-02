@@ -5,11 +5,11 @@
 command:
   auditd_issue_cnf:
     title: 6.3.3.6 | Ensure events that modify /etc/issue and /etc/issue.net are collected | conf check
-    exec: grep issue /etc/audit/rules.d/*.rules
+    exec: grep -h issue /etc/audit/rules.d/*.rules
     exit-status: 0
     stdout:
-    - '-a always,exit -F arch=b64 -S all -F path=/etc/issue -F perm=wa -F key=system-locale'
-    - '-a always,exit -F arch=b64 -S all -F path=/etc/issue.net -F perm=wa -F key=system-locale'
+    - '/^\s*-a always,exit -F arch=b64 -S all -F path=/etc/issue -F perm=wa -F key=system-locale/'
+    - '/^\s*-a always,exit -F arch=b64 -S all -F path=/etc/issue\.net -F perm=wa -F key=system-locale/'
     meta:
       server: 2
       workstation: 2

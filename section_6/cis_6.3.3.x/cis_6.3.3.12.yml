@@ -5,10 +5,10 @@
 command:
   auditd_group_cnf:
     title: 6.3.3.12 | Ensure events that modify /etc/group information are collected | conf check
-    exec: grep group /etc/audit/rules.d/*.rules
+    exec: grep -h group /etc/audit/rules.d/*.rules
     exit-status: 0
     stdout:
-    - '-a always,exit -F arch=b64 -S all -F path=/etc/group -F perm=wa -F key=identity'
+    - '/^\s*-a always,exit -F arch=b64 -S all -F path=/etc/group -F perm=wa -F key=identity/'
     meta:
       server: 2
       workstation: 2
