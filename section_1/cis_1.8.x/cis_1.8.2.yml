@@ -45,7 +45,7 @@ command:
       - 0
       - 1
     stdout:
-    - '/org/gnome/login-screen/disable-user-list'
+    - '/^\s*\/org\/gnome\/login-screen\/disable-user-list\s*$/'
     meta:
       server: 1
       workstation: 1

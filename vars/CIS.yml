@@ -572,6 +572,7 @@ rhel10cis_logfile_perms_exclude: []
 
 ## 5.2.7 set sugroup if differs from wheel
 rhel10cis_sugroup: sugroup
+rhel10cis_sugroup_members: ""
 
 ## 5.2.4 users the role leaves with NOPASSWD in sudoers
 rhel10cis_sudoers_exclude_nopasswd_list:

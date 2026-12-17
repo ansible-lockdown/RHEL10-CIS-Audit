@@ -28,8 +28,8 @@ file:
     path: /etc/dconf/db/local.d/locks/60-automount
     exists: true
     contents:
-    - '/org/gnome/desktop/media-handling/automount'
-    - '/org/gnome/desktop/media-handling/automount-open'
+    - '/^\s*\/org\/gnome\/desktop\/media-handling\/automount\s*$/'
+    - '/^\s*\/org\/gnome\/desktop\/media-handling\/automount-open\s*$/'
     meta:
       server: 1
       workstation: 2
