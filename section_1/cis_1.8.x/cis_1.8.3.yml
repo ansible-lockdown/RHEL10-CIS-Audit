@@ -27,8 +27,8 @@ file:
     path: /etc/dconf/db/local.d/locks/60-screensaver
     exists: true
     contents:
-    - '/org/gnome/desktop/session/idle-delay'
-    - '/org/gnome/desktop/screensaver/lock-delay'
+    - '/^\s*\/org\/gnome\/desktop\/session\/idle-delay\s*$/'
+    - '/^\s*\/org\/gnome\/desktop\/screensaver\/lock-delay\s*$/'
     meta:
       server: 1
       workstation: 1

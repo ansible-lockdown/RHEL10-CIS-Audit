@@ -1,8 +1,11 @@
 ---
 
-# Partitions the role only checks when they exist (1.1.2.3 - 1.1.2.7 mount options)
+# Partitions the role only checks when they exist (1.1.2.1.2 - 1.1.2.1.4, 1.1.2.3 - 1.1.2.7 mount options)
 discovery:
   mount:
+    /tmp:
+      register: tmp_mounted
+      exists: true
     /home:
       register: home_mounted
       exists: true

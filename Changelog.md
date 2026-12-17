@@ -3,6 +3,12 @@
 ## CIS Benchmark 1.0.1
 ## December 2026 - QA fixes
 
+- 1.1.2.1.2 - 1.1.2.1.4: skipped when /tmp is not mounted
+- 1.8.2 - 1.8.4: dconf lock patterns anchored
+- 5.2.7: sugroup members from rhel10cis_sugroup_members (addresses https://github.com/ansible-lockdown/RHEL10-CIS/issues/137) - Thank you @skullbringer
+- 5.3.2.1.3: root_unlock_time of 60 or more accepted, below 60 fails
+- 5.4.1.1, 5.4.1.3: benchmark limits checked, not the role value
+- 7.1.12: subuid and subgid ranges excluded - Thank you @skullbringer
 - 1.1.1.3: hfs blacklist checked with modprobe --showconfig
 - 1.1.1.6: overlay module name
 - 1.1.2.x: fstab option tests ignore commented lines
