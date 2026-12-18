@@ -3,6 +3,11 @@
 ## CIS Benchmark 1.0.1
 ## December 2026 - QA fixes
 
+- 1.6.1: applied crypto policy checked against the configured policy
+- 1.5.7, 1.5.8: weak sysctl conf values fail
+- 2.1.20: skipped, not omitted, when an X server or desktop is required
+- 6.3.1.3: last audit_backlog_limit on each boot entry checked
+- 6.3.3.3: sudo log path from rhel10cis_sudolog_location
 - 1.1.2.1.2 - 1.1.2.1.4: skipped when /tmp is not mounted
 - 1.8.2 - 1.8.4: dconf lock patterns anchored
 - 5.2.7: sugroup members from rhel10cis_sugroup_members (addresses https://github.com/ansible-lockdown/RHEL10-CIS/issues/137) - Thank you @skullbringer
