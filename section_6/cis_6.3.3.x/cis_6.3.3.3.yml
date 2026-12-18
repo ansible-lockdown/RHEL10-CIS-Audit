@@ -8,7 +8,7 @@ command:
     exec: grep -h sudo_log /etc/audit/rules.d/*.rules
     exit-status: 0
     stdout:
-    - '/^\s*-a always,exit -F arch=b64 -S all -F path=/var/log/sudo.log -F perm=wa -F key=sudo_log_file/'
+    - '/^\s*-a always,exit -F arch=b64 -S all -F path={{ .Vars.rhel10cis_sudolog_location }} -F perm=wa -F key=sudo_log_file/'
     meta:
       server: 2
       workstation: 2
@@ -18,10 +18,10 @@ command:
       - AC-6
   auditd_sudolog_live:
     title: 6.3.3.3 | Ensure events that modify the sudo log file are collected | running
-    exec: auditctl -l | grep -Ps -- 'sudo.log'
+    exec: auditctl -l | grep -F -- 'key=sudo_log_file'
     exit-status: 0
     stdout:
-    - '-a always,exit -F arch=b64 -S all -F path=/var/log/sudo.log -F perm=wa -F key=sudo_log_file'
+    - '-a always,exit -F arch=b64 -S all -F path={{ .Vars.rhel10cis_sudolog_location }} -F perm=wa -F key=sudo_log_file'
     meta:
       server: 2
       workstation: 2

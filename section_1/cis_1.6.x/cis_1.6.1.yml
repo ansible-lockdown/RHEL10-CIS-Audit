@@ -16,5 +16,15 @@ command:
       CIS_ID:
       - 1.6.1
       NIST800-53R5: SC-8
+  crypto_policies_applied:
+    title: 1.6.1 | Ensure system wide crypto policy is not set to legacy | applied policy matches the configured policy
+    exec: update-crypto-policies --check
+    exit-status: 0
+    meta:
+      server: 1
+      workstation: 1
+      CIS_ID:
+      - 1.6.1
+      NIST800-53R5: SC-8
   {{ end }}
 {{ end }}

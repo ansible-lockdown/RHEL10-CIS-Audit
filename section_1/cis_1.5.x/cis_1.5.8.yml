@@ -23,6 +23,7 @@ command:
     exec: grep -s "kernel\.randomize_va_space" /etc/sysctl.conf /etc/sysctl.d/*
     stdout:
     - '/^[^:]+\.conf:\s*kernel\.randomize_va_space\s*=\s*2\s*$/'
+    - '!/^[^:]+\.conf:\s*kernel\.randomize_va_space\s*=\s*[01]\s*$/'
     meta:
       server: 1
       workstation: 1

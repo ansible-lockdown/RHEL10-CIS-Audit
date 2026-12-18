@@ -579,6 +579,9 @@ rhel10cis_sudoers_exclude_nopasswd_list:
   - ec2-user
   - vagrant
 
+## 6.3.3.3 sudo log file the audit rule watches
+rhel10cis_sudolog_location: "/var/log/sudo.log"
+
 ## 5.3.1.x The role changes authselect only when this and rhel10cis_disruption_high are true
 rhel10cis_allow_authselect_updates: true
 

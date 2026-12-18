@@ -27,6 +27,7 @@ command:
       - 2
     stdout:
     - '/^[^:]+\.conf:\s*kernel\.yama\.ptrace_scope\s*=\s*[123]\s*$/'
+    - '!/^[^:]+\.conf:\s*kernel\.yama\.ptrace_scope\s*=\s*0\s*$/'
     meta:
       server: 1
       workstation: 1

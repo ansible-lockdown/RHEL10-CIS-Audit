@@ -2,12 +2,13 @@
 
 {{ if .Vars.rhel10cis_level_2 }}
   {{ if .Vars.rhel10cis_rule_2_1_20 }}
-    {{ if not (or .Vars.rhel10cis_xwindow_server .Vars.desktop_required) }}
 package:
   xwindow_pkg:
     title: 2.1.20 | Ensure X window server services are not in use | pkg removed
     name: xorg-x11-server-Xwayland
     installed: false
+    skip: {{ or .Vars.rhel10cis_xwindow_server .Vars.desktop_required }}
+    skip-reason: X window server or a desktop is required
     meta:
       server: 2
       workstation: NA
@@ -15,6 +16,5 @@ package:
       - 2.1.20
       NIST800-53R5:
       - CM-11
-    {{ end }}
   {{ end }}
 {{ end }}
