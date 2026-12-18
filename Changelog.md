@@ -3,6 +3,7 @@
 ## CIS Benchmark 1.0.1
 ## December 2026 - QA fixes
 
+- 1.6.4: effective ssh cipher value checked, global policy form included
 - 1.6.1: applied crypto policy checked against the configured policy
 - 1.5.7, 1.5.8: weak sysctl conf values fail
 - 2.1.20: skipped, not omitted, when an X server or desktop is required
