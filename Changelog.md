@@ -14,6 +14,8 @@
 - 5.3.2.1.3: root_unlock_time of 60 or more accepted, below 60 fails
 - 5.4.1.1, 5.4.1.3: benchmark limits checked, not the role value
 - 7.1.12: subuid and subgid ranges excluded - Thank you @skullbringer
+- 7.1.12: subuid and subgid exclusions applied to the owner and group tests separately
+- 1.4.1, 1.4.2: grub file modes stricter than 0600 accepted
 - 1.1.1.3: hfs blacklist checked with modprobe --showconfig
 - 1.1.1.6: overlay module name
 - 1.1.2.x: fstab option tests ignore commented lines
