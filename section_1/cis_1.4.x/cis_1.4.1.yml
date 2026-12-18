@@ -10,7 +10,8 @@
       exists: true
       owner: root
       group: root
-      mode: "0600"
+      mode:
+        match-regexp: '^0[0246]00$'
       contents:
         - '/^GRUB2_PASSWORD=grub\.pbkdf2\.sha512\./'
       meta:
